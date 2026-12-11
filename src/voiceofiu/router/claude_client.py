@@ -41,6 +41,9 @@ def _base_args() -> list[str]:
     return [
         "--append-system-prompt", _PERSONA,
         "--settings", '{"hooks":{}}',   # no ai-defence / project hooks for IU
+        # Prompt carries untrusted web/mail/screen text: give the model no tools or MCP
+        "--strict-mcp-config",
+        "--tools", "",
     ]
 
 
