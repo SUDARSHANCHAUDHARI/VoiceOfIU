@@ -189,12 +189,13 @@ def _play_fallback(text: str):
     if platform.system() == "Darwin":
         if _is_non_latin(text):
             # macOS auto-selects voice — handles Devanagari/Marathi better than Samantha
-            subprocess.run(["say", text], check=False)
+            # "--" stops LLM text like "-f <file>" being parsed as a say option
+            subprocess.run(["say", "--", text], check=False)
         elif _baby_voice():
             # Cute "little baby" voice — raise pitch + speak a touch faster via
             # macOS embedded speech commands. Tunable: pbas (pitch), -r (rate).
-            subprocess.run(["say", "-v", "Samantha", "-r", "215", f"[[pbas 70]] {text}"], check=False)
+            subprocess.run(["say", "-v", "Samantha", "-r", "215", "--", f"[[pbas 70]] {text}"], check=False)
         else:
-            subprocess.run(["say", "-v", "Samantha", text], check=False)
+            subprocess.run(["say", "-v", "Samantha", "--", text], check=False)
     else:
         print(f"[TTS fallback] {text}")

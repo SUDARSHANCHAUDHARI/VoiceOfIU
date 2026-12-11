@@ -78,7 +78,9 @@ def _list_dir(path: str, original: str) -> str:
 
 def _is_allowed(path: str) -> bool:
     path = os.path.realpath(path)
-    return any(path.startswith(os.path.realpath(root)) for root in _ALLOWED_ROOTS)
+    # commonpath, not startswith: ~/DocumentsX must not match ~/Documents
+    return any(os.path.commonpath([path, os.path.realpath(root)]) == os.path.realpath(root)
+               for root in _ALLOWED_ROOTS)
 
 
 def _extract_path(text: str) -> str | None:

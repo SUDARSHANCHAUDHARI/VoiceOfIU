@@ -10,6 +10,10 @@ def test_blocks_outside_allowed_roots():
     assert not local_files._is_allowed("/System/Library/whatever")
 
 
+def test_blocks_sibling_with_root_prefix():
+    assert not local_files._is_allowed(os.path.expanduser("~/DocumentsX/secret.txt"))
+
+
 def test_allows_documents():
     p = os.path.expanduser("~/Documents/notes.txt")
     assert local_files._is_allowed(p)

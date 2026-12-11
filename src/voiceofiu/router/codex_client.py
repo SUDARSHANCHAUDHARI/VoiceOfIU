@@ -25,8 +25,9 @@ def respond(intent: str) -> str:
 
     try:
         result = subprocess.run(
-            # `exec` = non-interactive; skip-git-repo-check so it runs anywhere
-            ["codex", "exec", "--skip-git-repo-check", intent],
+            # `exec` = non-interactive; skip-git-repo-check so it runs anywhere.
+            # Read-only sandbox: the intent may carry untrusted web/mail/screen text.
+            ["codex", "exec", "--skip-git-repo-check", "--sandbox", "read-only", "--", intent],
             capture_output=True,
             text=True,
             timeout=120,
